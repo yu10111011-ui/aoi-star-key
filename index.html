@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#091d32">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="星の鍵のかけらを探す小さな3Dアクション。アオイと風車の村を旅しよう。スマホの横画面で遊べます。">
+<title>アオイと星の鍵 ｜ 風車の村と森の番人</title>
+<link rel="icon" href="compass.png" type="image/png">
+<link rel="manifest" href="game.webmanifest">
+<link rel="stylesheet" href="sky.css?v=5a8bc8b71a91">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="shine" viewBox="0 0 32 32"><path d="M14 2l3.7 10.3L28 16l-10.3 3.7L14 30l-3.7-10.3L0 16l10.3-3.7Z" fill="currentColor" stroke="none"/><path d="M26 1v8m-4-4h8M4 24v5m-2.5-2.5h5"/></symbol>
+ <symbol id="jump" viewBox="0 0 32 32"><path d="M3 27c2-11 10-19 24-19M18 2l10 6-9 7M10 28c2-5 4-7 8-9"/></symbol>
+ <symbol id="dip" viewBox="0 0 32 32"><path d="M4 8h24M6 15l10 10 10-10M16 15v9"/></symbol>
+ <symbol id="search" viewBox="0 0 32 32"><circle cx="13" cy="13" r="9.5"/><path d="M20 20l9 9M13 8.5v9M8.5 13h9"/></symbol>
+ <symbol id="full" viewBox="0 0 32 32"><path d="M4 12V5h8M20 5h8v7m0 8v7h-8m-8 0H4v-7"/></symbol>
+ <symbol id="sound" viewBox="0 0 32 32"><path d="M4 12h5l7-7v22l-7-7H4ZM21 11q4 5 0 10M25 6q8 10 0 20"/></symbol>
+ <symbol id="silent" viewBox="0 0 32 32"><path d="M4 12h5l7-7v22l-7-7H4ZM22 13l7 7M29 13l-7 7"/></symbol>
+ <symbol id="pause" viewBox="0 0 32 32"><path d="M11 7v18M21 7v18" stroke-width="5"/></symbol>
+ <symbol id="focus" viewBox="0 0 32 32"><path d="M2 16h5m9-14v5m14 9h-5m-9 14v-5"/><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="2" fill="currentColor"/></symbol>
+</svg>
+<main id="stage" data-mode="loading">
+ <div id="playfield">
+  <canvas id="unity-canvas" width="1120" height="630" tabindex="-1" aria-label="アオイと星の鍵 ゲーム画面"></canvas>
+  <div id="swipe" aria-hidden="true"></div>
+  <button id="advance" aria-label="ゲームを進める" data-key="16384"></button>
+  <nav id="tools" aria-label="ゲーム設定">
+   <button id="soundButton" class="disk" data-key="4096" aria-label="消音"><svg><use href="#sound"/></svg></button>
+   <button id="fullButton" class="disk" data-action="full" aria-label="全画面"><svg><use href="#full"/></svg></button>
+   <button id="pauseButton" class="disk" data-key="2048" aria-label="一時停止"><svg><use href="#pause"/></svg></button>
+  </nav>
+ </div>
+ <aside id="portrait">
+  <div id="seal"><img alt="" src="compass.png">風車の村と森の番人</div>
+  <button data-action="full" class="landscape" id="landscape"><svg><use href="#full"/></svg>横向き全画面で遊ぶ</button>
+  <div id="tip">横向きにすると大きな画面で遊べます</div>
+  <button id="next" data-key="16384" class="primary">冒険をはじめる</button>
+ </aside>
+ <div id="controls">
+  <div id="steer"><div id="ring"><span></span><span></span><span></span><span></span><i id="knob"></i></div><b id="stride">移動</b></div>
+  <div id="actions">
+   <button id="magic" class="disk spell" data-key="128"><svg><use href="#shine"/></svg>魔法</button>
+   <button id="hop" class="disk skill" data-key="32"><svg><use href="#jump"/></svg>跳ぶ</button>
+   <button id="crouch" class="disk skill" data-key="64"><svg><use href="#dip"/></svg>しゃがむ</button>
+   <button id="use" class="disk skill" data-key="256"><svg><use href="#search"/></svg>調べる</button>
+  </div>
+  <button id="center" class="disk" data-key="32768" aria-label="視点をアオイの背後に戻す"><svg><use href="#focus"/></svg></button>
+ </div>
+ <section id="break" role="dialog" aria-label="休憩">
+  <div class="leaf">
+   <h2>ひと休み</h2>
+   <div class="guide">
+    <p>左のスティックを浅く倒して歩き、大きく倒して走ります。</p>
+    <p>魔法は長押しで連射。人や扉の近くで「調べる」が出ます。</p>
+    <p>画面を左右にスワイプして視点を回せます。</p>
+   </div>
+   <div class="options">
+    <button data-key="4096" id="toggle">音あり</button><button data-action="full">全画面</button><button data-action="quality" id="quality">標準画質</button>
+    <button data-action="zoom">視点距離</button><button data-key="8192" id="return">復帰地点へ</button><button data-action="help" id="help">操作方法</button>
+   </div>
+   <button class="primary" id="resume" data-key="2048">旅を続ける</button>
+  </div>
+ </section>
+ <section id="loading" role="status">
+  <div class="stars"></div>
+  <div id="emblem"><img src="compass.png" alt=""></div>
+  <h1>アオイと<span>星の鍵</span></h1>
+  <p class="sub">風車の村と森の番人</p>
+  <div class="meter"><div id="progress"></div></div>
+  <p id="status">星の地図を開いています</p>
+  <small id="hint">スマホは横向きがおすすめです</small>
+  <button id="retry" hidden>もう一度読み込む</button>
+ </section>
+ <noscript>遊ぶにはブラウザの JavaScript を有効にしてください。</noscript>
+</main>
+<script src="bundle.js?v=74524f146dbd"></script><script src="stars.js?v=7da2df58bb4f"></script>
+</body>
+</html>

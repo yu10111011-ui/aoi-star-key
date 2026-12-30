@@ -1,0 +1,19 @@
+{
+  "name": "アオイと星の鍵",
+  "short_name": "星の鍵",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "theme_color": "#091d32",
+  "background_color": "#091d32",
+  "icons": [
+    {
+      "src": "compass.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
