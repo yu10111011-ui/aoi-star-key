@@ -1,1 +1,1 @@
-window.starBuild={"loader":"Build/2c3c31d5bd33.loader.js","framework":"Build/0d6ac323d1ce.framework.js.unityweb","code":"Build/de5ff48671eb.wasm.unityweb","data":"Build/43cc532d9b3e.data.unityweb","version":"74524f146dbd"};
+window.starBuild={"loader":"Build/5b279ba5917d.loader.js","framework":"Build/9954f74a8bc4.framework.js.unityweb","code":"Build/f0073840574a.wasm.unityweb","data":"Build/8fc85273f949.data.unityweb","version":"075c0581f81f"};
